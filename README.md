@@ -1,37 +1,114 @@
-# A2A (Agent-to-Agent) Demo System
+# A2A (Agent-to-Agent) Demo System with Protocol Support
 
 ## Table of Contents
 
 1. [Project Overview](#project-overview)
-2. [What is an AI Agent?](#what-is-an-ai-agent)
-3. [What is Agent-to-Agent (A2A) Communication?](#what-is-agent-to-agent-a2a-communication)
-4. [Architecture Diagram](#architecture-diagram)
-5. [Workflow Explanation](#workflow-explanation)
+2. [New: A2A Protocol Web Service](#new-a2a-protocol-web-service)
+3. [What is an AI Agent?](#what-is-an-ai-agent)
+4. [What is Agent-to-Agent (A2A) Communication?](#what-is-agent-to-agent-a2a-communication)
+5. [Architecture Diagram](#architecture-diagram)
 6. [How to Run the Project](#how-to-run-the-project)
-7. [Example Output](#example-output)
-8. [Future Improvements](#future-improvements)
+7. [A2A Protocol Usage](#a2a-protocol-usage)
+8. [Workflow Explanation](#workflow-explanation)
+9. [Example Output](#example-output)
+10. [Future Improvements](#future-improvements)
 
 ---
 
 ## Project Overview
 
-The **A2A Demo System** is a beginner-friendly Python project that demonstrates the concept of **Agent-to-Agent (A2A) communication**. This project showcases how multiple autonomous agents can work together by passing messages sequentially to accomplish a task.
+The **A2A Demo System** is a comprehensive Python project that demonstrates **Agent-to-Agent (A2A) communication** in two ways:
+1. **Interactive Mode**: Simple local demonstration
+2. **A2A Protocol Server**: Professional web service following A2A specification
+
+This project showcases how multiple autonomous agents can work together by passing messages sequentially to accomplish a task, and now provides a professional HTTP/JSON-RPC web API.
 
 ### Key Features
 
+- ✅ **A2A Protocol Compliant**: Implements A2A specification up to §3.1.4
+- ✅ **Dual Operation Modes**: Interactive + Web Service
+- ✅ **Professional Web API**: HTTP/JSON-RPC 2.0 server
+- ✅ **Task Management**: Create, retrieve, cancel, and list tasks
+- ✅ **Agent Card**: Discoverable service capabilities
 - ✅ **Simple and Clean Code**: Easy to understand for beginners
 - ✅ **Object-Oriented Design**: Uses Python classes for each agent
 - ✅ **Message Passing Pattern**: Demonstrates inter-agent communication
 - ✅ **Clear Execution Logs**: Shows which agent is executing at each step
 - ✅ **Educational Purpose**: Perfect for learning A2A concepts
 - ✅ **No External Dependencies**: Uses only Python standard library
+- ✅ **Backward Compatible**: Original interactive mode unchanged
 
 ### Project Goals
 
 1. Demonstrate how autonomous agents communicate with each other
 2. Show message passing between different agents
-3. Provide a foundation for understanding more complex A2A systems
-4. Keep code beginner-friendly and well-documented
+3. **NEW**: Provide professional A2A Protocol web service
+4. **NEW**: Enable remote access and integration capabilities
+5. Provide a foundation for understanding more complex A2A systems
+6. Keep code beginner-friendly and well-documented
+
+---
+
+## 🌐 New: A2A Protocol Web Service
+
+### What's New?
+We've added a complete **A2A Protocol layer** that transforms our simple 3-agent system into a professional web service that follows industry standards.
+
+### Two Ways to Use the System
+
+#### 1. **Interactive Mode** (Original)
+```bash
+python main.py
+```
+- Simple command-line interface
+- Perfect for learning and experimentation
+- Works exactly as before
+
+#### 2. **A2A Protocol Server** (New!)
+```bash
+python main.py --server
+```
+- Professional web service
+- HTTP/JSON-RPC 2.0 API
+- Remote access capability
+- Task management system
+- A2A Protocol compliant
+
+### A2A Protocol Features
+
+| Feature | Description | Endpoint |
+|---------|-------------|----------|
+| **Agent Card** | Service discovery and capabilities | `GET /.well-known/agent.json` |
+| **Send Task** | Create and execute tasks | `POST / {"method": "tasks/send"}` |
+| **Get Task** | Retrieve task by ID | `POST / {"method": "tasks/get"}` |
+| **List Tasks** | Show all tasks | `POST / {"method": "tasks/list"}` |
+| **Cancel Task** | Cancel a running task | `POST / {"method": "tasks/cancel"}` |
+
+### What is A2A Protocol?
+The **A2A (Agent-to-Agent) Protocol** is a standardized way for AI agents to communicate over the internet. It enables:
+- **Interoperability**: Different AI systems can work together
+- **Scalability**: Handle multiple requests simultaneously  
+- **Professional Integration**: Enterprise-ready web API
+- **Industry Standards**: JSON-RPC 2.0 compliance
+
+### Simple Example
+```bash
+# Send calculation request
+curl -X POST http://localhost:8000/ \
+  -H "Content-Type: application/json" \
+  -d '{
+    "jsonrpc": "2.0",
+    "id": 1,
+    "method": "tasks/send", 
+    "params": {
+      "message": {
+        "parts": [{"type": "text", "text": "3 5"}]
+      }
+    }
+  }'
+
+# Response: Complete task with "Final Result = 8"
+```
 
 ---
 
@@ -103,62 +180,60 @@ Agents are independent and don't need to know the internal implementation of oth
 
 ## Architecture Diagram
 
-### System Architecture
+### System Architecture (Updated)
 
 ```
 ┌─────────────────────────────────────────────────────────┐
-│                      USER INPUT                         │
-│                                                         │
-│            (Start A2A Workflow Request)                 │
-└────────────────────────┬────────────────────────────────┘
-                         │
-                         ▼
-        ┌────────────────────────────────┐
-        │   GREETING AGENT               │
-        ├────────────────────────────────┤
-        │ Generate Welcome Message       │
-        │ "Hello! Welcome to..."         │
-        └────────────────┬───────────────┘
-                         │
-                         ▼ (Message Pass)
-        ┌────────────────────────────────┐
-        │   MATH AGENT                   │
-        ├────────────────────────────────┤
-        │ Calculate: 5 + 5               │
-        │ Return: "Calculation Result=10"│
-        └────────────────┬───────────────┘
-                         │
-                         ▼ (Message Pass)
-        ┌────────────────────────────────┐
-        │   SUMMARY AGENT                │
-        ├────────────────────────────────┤
-        │ Generate Final Summary         │
-        │ "Task completed. Result = 10"  │
-        └────────────────┬───────────────┘
-                         │
-                         ▼
+│                  A2A PROTOCOL LAYER                     │
+│                      (NEW!)                             │
+│  ┌─────────────────┐  ┌─────────────────────────────┐  │
+│  │   HTTP Server   │  │     Task Manager            │  │
+│  │   JSON-RPC 2.0  │  │   - Create tasks            │  │
+│  │   Agent Card    │  │   - Track progress          │  │
+│  │                 │  │   - Manage workflow         │  │
+│  └─────────────────┘  └─────────────────────────────┘  │
+└─────────────────────┬───────────────────────────────────┘
+                      │
+                      ▼ (Task Execution)
 ┌─────────────────────────────────────────────────────────┐
-│                   FINAL OUTPUT                          │
+│                 AGENT LAYER                             │
+│                 (EXISTING)                              │
 │                                                         │
-│         Display results to user                         │
+│  GreetingAgent → MathAgent → SummaryAgent               │
+│                                                         │
+└─────────────────┬───────────────────────────────────────┘
+                  │
+                  ▼
+┌─────────────────────────────────────────────────────────┐
+│              DUAL OUTPUT                                │
+│                                                         │
+│  Interactive: Terminal display                          │
+│  A2A Protocol: JSON response with artifacts            │
 └─────────────────────────────────────────────────────────┘
 ```
 
-### Project File Structure
+### Project File Structure (Updated)
 
 ```
 a2a_demo/
 │
-├── agents/                    # Package containing all agent classes
+├── a2a/                      # NEW: A2A Protocol package
+│   ├── __init__.py           # Package initialization  
+│   ├── models.py             # Data structures and helpers
+│   ├── task_manager.py       # Task management system
+│   └── server.py             # HTTP/JSON-RPC server
+│
+├── agents/                   # Package containing all agent classes
 │   ├── __init__.py           # Package initialization
 │   ├── greeting_agent.py     # GreetingAgent implementation
 │   ├── math_agent.py         # MathAgent implementation
 │   └── summary_agent.py      # SummaryAgent implementation
 │
-├── main.py                   # Main orchestrator and entry point
-├── README.md                 # Project documentation (this file)
-├── REPORT.md                 # Technical report with test cases
-└── requirements.txt          # Python dependencies
+├── main.py                   # UPDATED: Orchestrator + server launcher
+├── README.md                 # UPDATED: Project documentation  
+├── REPORT.md                 # Original technical report
+├── A2A_PROTOCOL_IMPLEMENTATION_REPORT.md  # NEW: A2A implementation guide
+└── requirements.txt          # UPDATED: Dependencies (still none!)
 ```
 
 ---
@@ -236,156 +311,365 @@ GreetingAgent.generate_greeting()
 
 ### Installation & Execution
 
-#### Option 1: Using Command Line (Windows, Mac, Linux)
+#### Option 1: Interactive Mode (Original)
 
 1. **Navigate to the project directory:**
    ```bash
    cd path/to/a2a_demo
    ```
 
-2. **Run the main script:**
+2. **Run the interactive script:**
    ```bash
    python main.py
    ```
 
-3. **View the output** in your terminal/command prompt
+3. **Follow the prompts** to enter two numbers and see the agents work
 
-#### Option 2: Using Python IDE
+#### Option 2: A2A Protocol Server (New!)
+
+1. **Navigate to the project directory:**
+   ```bash
+   cd path/to/a2a_demo
+   ```
+
+2. **Start the A2A server:**
+   ```bash
+   python main.py --server
+   ```
+
+3. **Server will start** on `http://localhost:8000`
+
+4. **You'll see:**
+   ```
+   Starting A2A server on http://localhost:8000
+   Agent Card available at:
+   http://localhost:8000/.well-known/agent.json
+   A2A Server running on http://localhost:8000
+   Press Ctrl+C to stop the server
+   ```
+
+#### Option 3: Using Python IDE
 
 1. **Open the project** in your favorite IDE (VS Code, PyCharm, etc.)
 2. **Right-click** on `main.py`
 3. **Select** "Run" or "Execute"
-4. **View the output** in the IDE console
+4. **For server mode:** Add `--server` to run configuration
+5. **View the output** in the IDE console
 
-#### Option 3: Using PowerShell (Windows)
+---
 
-```powershell
-cd "C:\Users\Swati Jha\OneDrive\Desktop\WBG Tasks\A2A Project with 3 AI agents - Greet&Maths"
-python main.py
-```
+## 🚀 A2A Protocol Usage
 
-#### Option 4: Using Bash (Mac/Linux)
-
+### 1. Check Agent Capabilities (Agent Card)
 ```bash
-cd ~/Desktop/a2a_demo
-python3 main.py
+# Visit the agent card to see what our service can do
+curl http://localhost:8000/.well-known/agent.json
 ```
 
-### Running Specific Agents (Advanced)
+**Response:**
+```json
+{
+  "name": "A2A Greeting-Calculation Demo",
+  "description": "An agent that greets the user and performs addition via a 3-agent pipeline.",
+  "skills": [
+    {
+      "id": "greeting_calculation",
+      "name": "Greeting and Calculation", 
+      "description": "Accepts two numbers, greets the user, adds them, and returns a summary.",
+      "inputModes": ["text"],
+      "outputModes": ["text"],
+      "examples": ["3 5", "10 20"]
+    }
+  ]
+}
+```
 
-If you want to test individual agents:
+### 2. Send a Task (Calculate Numbers)
+```bash
+# Send two numbers for calculation
+curl -X POST http://localhost:8000/ \
+  -H "Content-Type: application/json" \
+  -d '{
+    "jsonrpc": "2.0",
+    "id": 1,
+    "method": "tasks/send",
+    "params": {
+      "message": {
+        "role": "user",
+        "parts": [
+          {
+            "type": "text", 
+            "text": "3 5"
+          }
+        ]
+      }
+    }
+  }'
+```
 
+**Response:**
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "id": "abc-123-def",
+    "status": {
+      "state": "completed",
+      "timestamp": "2024-01-01T12:00:00Z"
+    },
+    "messages": [...],
+    "artifacts": [
+      {
+        "name": "summary",
+        "parts": [
+          {
+            "type": "text",
+            "text": "Final Result = 8"
+          }
+        ],
+        "index": 0
+      }
+    ]
+  }
+}
+```
+
+### 3. Get Task Status
+```bash
+# Check the status of a specific task
+curl -X POST http://localhost:8000/ \
+  -H "Content-Type: application/json" \
+  -d '{
+    "jsonrpc": "2.0",
+    "id": 2,
+    "method": "tasks/get",
+    "params": {
+      "id": "abc-123-def"
+    }
+  }'
+```
+
+### 4. List All Tasks
+```bash
+# Get a list of all tasks
+curl -X POST http://localhost:8000/ \
+  -H "Content-Type: application/json" \
+  -d '{
+    "jsonrpc": "2.0",
+    "id": 3,
+    "method": "tasks/list",
+    "params": {}
+  }'
+```
+
+### 5. Cancel a Task
+```bash
+# Cancel a specific task
+curl -X POST http://localhost:8000/ \
+  -H "Content-Type: application/json" \
+  -d '{
+    "jsonrpc": "2.0",
+    "id": 4,
+    "method": "tasks/cancel",
+    "params": {
+      "id": "abc-123-def"
+    }
+  }'
+```
+
+### Integration Example (Python)
 ```python
-# Test GreetingAgent only
-from agents.greeting_agent import GreetingAgent
-agent = GreetingAgent()
-message = agent.generate_greeting()
-print(message)
+import requests
+import json
 
-# Test MathAgent only
-from agents.math_agent import MathAgent
-agent = MathAgent()
-result = agent.process_and_calculate("Hello!")
-print(result)
+# Send a calculation request
+response = requests.post('http://localhost:8000/', 
+  headers={'Content-Type': 'application/json'},
+  json={
+    "jsonrpc": "2.0",
+    "id": 1,
+    "method": "tasks/send",
+    "params": {
+      "message": {
+        "parts": [{"type": "text", "text": "10 20"}]
+      }
+    }
+  }
+)
 
-# Test SummaryAgent only
-from agents.summary_agent import SummaryAgent
-agent = SummaryAgent()
-summary = agent.generate_summary("Calculation Result = 10")
-print(summary)
+result = response.json()
+print(f"Calculation result: {result['result']['artifacts'][0]['parts'][0]['text']}")
+# Output: Calculation result: Final Result = 30
 ```
 
 ---
 
 ## Example Output
 
+### Interactive Mode Output
 When you run `python main.py`, you should see output similar to:
 
 ```
-**********************************************************************
-          WELCOME TO THE A2A (AGENT-TO-AGENT) DEMO SYSTEM
-**********************************************************************
+=================================================
+                 A2A DEMO SYSTEM
+=================================================
 
-This project demonstrates Agent-to-Agent communication patterns
-where autonomous agents collaborate to complete a task through
-message passing and sequential processing.
+Enter first number: 3
+Enter second number: 5
 
-======================================================================
-                    A2A (Agent-to-Agent) DEMO SYSTEM - Workflow Execution
-======================================================================
+[GreetingAgent]
+Hello! Welcome.
 
-[SYSTEM] Initializing agents...
-[SYSTEM] All agents initialized successfully!
+[MathAgent]
+3 + 5 = 8
 
-[SYSTEM] Starting A2A workflow...
-----------------------------------------------------------------------
-[GreetingAgent] Generating greeting message...
-[GreetingAgent] Hello! Welcome to the A2A Demo System.
-[GreetingAgent] Passing message to MathAgent...
+[SummaryAgent]
+Task completed successfully.
+Final Result = 8
 
-----------------------------------------------------------------------
-[MathAgent] Received greeting: 'Hello! Welcome to the A2A Demo System.'
-[MathAgent] Calculating 5 + 5...
-[MathAgent] Calculation Result = 10
-[MathAgent] Passing result to SummaryAgent...
+Run again? (y/n): n
 
-----------------------------------------------------------------------
-[SummaryAgent] Received result: 'Calculation Result = 10'
-[SummaryAgent] Task completed successfully. Result = 10.
-[SummaryAgent] Returning output to user...
+Thank you for using the A2A Demo System!
+```
 
-----------------------------------------------------------------------
-[SYSTEM] Workflow completed!
-[SYSTEM] Returning final output to user...
-======================================================================
+### Server Mode Output
+When you run `python main.py --server`:
 
-FINAL OUTPUT FROM SYSTEM:
-----------------------------------------------------------------------
-  Task completed successfully. Result = 10.
-----------------------------------------------------------------------
+```
+Starting A2A server on http://localhost:8000
+Agent Card available at:
+http://localhost:8000/.well-known/agent.json
+A2A Server running on http://localhost:8000
+Press Ctrl+C to stop the server
+```
+
+### A2A Protocol Response Examples
+
+#### Agent Card Response:
+```json
+{
+  "name": "A2A Greeting-Calculation Demo",
+  "description": "An agent that greets the user and performs addition via a 3-agent pipeline.",
+  "url": "http://localhost:8000/",
+  "version": "1.0.0",
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "stateTransitionHistory": false
+  },
+  "skills": [
+    {
+      "id": "greeting_calculation",
+      "name": "Greeting and Calculation",
+      "description": "Accepts two numbers, greets the user, adds them, and returns a summary.",
+      "inputModes": ["text"],
+      "outputModes": ["text"],
+      "examples": ["3 5", "10 20"]
+    }
+  ]
+}
+```
+
+#### Task Execution Response:
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "id": "f62f1f4a-edfb-44be-b410-87639735eb25",
+    "status": {
+      "state": "completed",
+      "timestamp": "2024-01-01T12:00:00Z"
+    },
+    "messages": [
+      {
+        "role": "user",
+        "parts": [
+          {
+            "type": "text",
+            "text": "3 5"
+          }
+        ]
+      }
+    ],
+    "artifacts": [
+      {
+        "name": "summary",
+        "parts": [
+          {
+            "type": "text",
+            "text": "Final Result = 8"
+          }
+        ],
+        "index": 0
+      }
+    ]
+  }
+}
 ```
 
 ### Expected Behavior
 
-✅ **All three agents execute in sequence**
-✅ **Each agent prints its status and actions**
-✅ **Messages are passed correctly between agents**
-✅ **Final output is displayed clearly**
+✅ **Interactive Mode**: All three agents execute in sequence  
+✅ **Server Mode**: HTTP server starts and responds to requests  
+✅ **Agent Execution**: Each agent prints its status and actions  
+✅ **Message Passing**: Messages are passed correctly between agents  
+✅ **A2A Compliance**: Responses follow JSON-RPC 2.0 format  
+✅ **Task Management**: Tasks are created, tracked, and completed  
+✅ **Final Output**: Results are displayed clearly in both modes
 
 ---
 
 ## Future Improvements
 
-### Phase 1: Enhanced Functionality
-- [ ] Add multiple calculation types (subtraction, multiplication, division)
-- [ ] Allow user input for operands
-- [ ] Implement error handling for invalid inputs
-- [ ] Add logging to a file
+### Phase 1: Enhanced A2A Features
+- [ ] Add authentication and API keys for secure access
+- [ ] Implement WebSocket support for real-time task updates
+- [ ] Add task queuing and priority handling
+- [ ] Support for multiple calculation types (subtraction, multiplication, division)
+- [ ] Enhanced error handling with detailed error codes
+- [ ] Rate limiting and request throttling
 
-### Phase 2: Advanced A2A Patterns
-- [ ] Implement parallel agent execution
-- [ ] Add agent-to-agent direct messaging
-- [ ] Create agent request/response patterns
-- [ ] Implement agent failure and retry logic
+### Phase 2: Advanced Integration
+- [ ] Add HTTPS support and SSL certificates
+- [ ] Implement task persistence with database storage
+- [ ] Add monitoring and metrics dashboard
+- [ ] Support for batch operations
+- [ ] Agent health checks and status monitoring
+- [ ] Load balancing for multiple server instances
 
-### Phase 3: Real-World Applications
-- [ ] Create data processing pipeline with multiple agents
-- [ ] Build a distributed task management system
-- [ ] Implement a multi-agent debate system
-- [ ] Create an agent collaboration framework
+### Phase 3: Multi-Agent Orchestration
+- [ ] Dynamic agent discovery and registration
+- [ ] Parallel agent execution capabilities
+- [ ] Agent-to-agent direct messaging
+- [ ] Complex workflow orchestration
+- [ ] Agent marketplace and plugin system
+- [ ] Distributed agent networks
 
-### Phase 4: Production Features
-- [ ] Add configuration management
-- [ ] Implement agent monitoring and metrics
-- [ ] Add authentication and security
-- [ ] Create REST API for external agent communication
-- [ ] Implement message queuing system (RabbitMQ, Kafka)
+### Phase 4: Enterprise Features
+- [ ] Multi-tenant support for different organizations
+- [ ] Advanced analytics and reporting
+- [ ] SLA guarantees and service monitoring
+- [ ] Enterprise security and compliance
+- [ ] Cloud deployment templates (AWS, Azure, GCP)
+- [ ] Container orchestration with Docker and Kubernetes
 
-### Phase 5: AI Integration
-- [ ] Integrate with LLMs (GPT, Claude, etc.)
-- [ ] Add natural language processing
-- [ ] Implement learning mechanisms
-- [ ] Create adaptive agent behaviors
+### Phase 5: AI and Machine Learning Integration
+- [ ] Integration with Large Language Models (LLMs)
+- [ ] Agent learning from user feedback
+- [ ] Adaptive agent behaviors
+- [ ] Natural language processing for complex inputs
+- [ ] Intelligent task routing and optimization
+- [ ] Automated agent training and improvement
+
+### Phase 6: Real-World Applications
+- [ ] Smart city infrastructure integration
+- [ ] Financial trading system agents
+- [ ] Healthcare diagnostic workflows
+- [ ] IoT device coordination
+- [ ] Supply chain optimization
+- [ ] Autonomous vehicle communication
 
 ---
 
@@ -396,9 +680,51 @@ By studying and running this project, you will understand:
 1. **Autonomous Agents**: How independent software entities work
 2. **Message Passing**: How agents communicate with each other
 3. **Workflow Orchestration**: How to coordinate multiple agents
-4. **Separation of Concerns**: Each agent has a single responsibility
-5. **Scalability**: How to extend the system with more agents
-6. **Python OOP**: Using classes to create agent abstractions
+4. **A2A Protocol**: Industry standards for agent communication
+5. **Web APIs**: How to build professional HTTP/JSON-RPC services
+6. **Task Management**: How to track and manage asynchronous work
+7. **Service Discovery**: How agents advertise their capabilities
+8. **JSON-RPC 2.0**: Standard protocol for remote procedure calls
+9. **Separation of Concerns**: Each agent has a single responsibility
+10. **Scalability**: How to extend the system with more agents
+11. **Python OOP**: Using classes to create agent abstractions
+12. **Dual-Mode Architecture**: Supporting both interactive and service modes
+
+---
+
+## 📚 Documentation
+
+### Complete Documentation Set
+
+- **[README.md](README.md)** - This comprehensive user guide
+- **[REPORT.md](REPORT.md)** - Original technical report with test cases  
+- **[A2A_PROTOCOL_IMPLEMENTATION_REPORT.md](A2A_PROTOCOL_IMPLEMENTATION_REPORT.md)** - Detailed A2A Protocol implementation guide
+
+### Quick Reference
+
+#### Interactive Mode
+```bash
+python main.py
+# Follow prompts to enter numbers
+```
+
+#### Server Mode  
+```bash
+python main.py --server
+# Server starts on http://localhost:8000
+```
+
+#### Agent Card
+```bash
+curl http://localhost:8000/.well-known/agent.json
+```
+
+#### Send Task
+```bash
+curl -X POST http://localhost:8000/ \
+  -H "Content-Type: application/json" \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tasks/send","params":{"message":{"parts":[{"type":"text","text":"3 5"}]}}}'
+```
 
 ---
 
