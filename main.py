@@ -116,4 +116,15 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+    
+    if "--server" in sys.argv:
+        from a2a.server import run_server
+        
+        print("Starting A2A server on http://localhost:8000")
+        print("Agent Card available at:")
+        print("http://localhost:8000/.well-known/agent.json")
+        
+        run_server()
+    else:
+        main()

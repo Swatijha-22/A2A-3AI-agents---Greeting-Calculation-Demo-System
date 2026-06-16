@@ -6,3 +6,6 @@
 # Python Version: 3.7 or higher
 
 # No external dependencies required
+
+# A2A protocol layer uses only stdlib:
+# http.server, json, uuid, datetime
