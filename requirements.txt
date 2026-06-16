@@ -1,0 +1,8 @@
+# A2A (Agent-to-Agent) Demo System - Python Requirements
+# 
+# This project uses only Python standard library features.
+# No external packages are required.
+#
+# Python Version: 3.7 or higher
+
+# No external dependencies required
